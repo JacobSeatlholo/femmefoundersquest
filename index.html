@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Femme Founders Quest — Resource Hub for Women Entrepreneurs</title>
+  <meta name="description" content="FFQ is the strategic resource hub for women entrepreneurs — pitch coaching, capital strategy, operations playbooks, and a community of founders who get it." />
+  <meta property="og:title" content="Femme Founders Quest" />
+  <meta property="og:description" content="The funding gap is real. Your edge starts here." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --ink:    #1a1118;
+      --deep:   #2d1f2e;
+      --rose:   #c9506a;
+      --rose-d: #a83d57;
+      --gold:   #b8955a;
+      --fog:    #f5f0eb;
+      --mist:   #ede6df;
+      --slate:  #7a6e78;
+      --cream:  #faf7f4;
+      --white:  #ffffff;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--fog);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--sans); cursor: pointer; }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(45, 31, 46, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: #f8f3ef;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--rose); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(248,243,239,0.65);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-cta {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--rose-d); }
+    .nav-hamburger { display: none; background: none; border: none; padding: 4px; }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 1.5px;
+      background: #f8f3ef; margin: 5px 0;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--deep);
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -150px;
+      border: 1px solid rgba(201,80,106,0.12);
+    }
+    .hero-orb-2 {
+      width: 380px; height: 380px;
+      top: -80px; right: 60px;
+      border: 1px solid rgba(184,149,90,0.14);
+    }
+    .hero-orb-3 {
+      width: 180px; height: 180px;
+      bottom: 80px; left: 60%;
+      border: 1px solid rgba(201,80,106,0.08);
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow-line {
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-eyebrow-text {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(42px, 5.5vw, 72px);
+      line-height: 1.06;
+      color: #f8f3ef;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(248,243,239,0.6);
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--rose-d); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: rgba(248,243,239,0.7);
+      border: 1px solid rgba(248,243,239,0.2);
+      padding: 15px 28px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(201,80,106,0.6);
+      color: var(--rose);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(248,243,239,0.08);
+    }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      color: rgba(248,243,239,0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Hero side card */
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      padding: 36px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 20px;
+    }
+    .hero-card-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: #f8f3ef;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .hero-card-body {
+      font-size: 13px;
+      color: rgba(248,243,239,0.55);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+    .hero-card-form { display: flex; flex-direction: column; gap: 10px; }
+    .hero-card-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: #f8f3ef;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .hero-card-input::placeholder { color: rgba(248,243,239,0.35); }
+    .hero-card-input:focus { border-color: var(--rose); }
+    .hero-card-btn {
+      width: 100%;
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .hero-card-btn:hover { background: var(--rose-d); }
+    .hero-card-fine {
+      font-size: 11px;
+      color: rgba(248,243,239,0.3);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ── SHARED LAYOUT ── */
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 48px;
+    }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-label-line { width: 24px; height: 1px; background: var(--rose); }
+    .section-label-text {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    /* ── PAIN SECTION ── */
+    .pain {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .pain-headline {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400;
+      color: var(--deep);
+      line-height: 1.2;
+      max-width: 560px;
+      margin-bottom: 16px;
+    }
+    .pain-headline em { font-style: italic; color: var(--rose); }
+    .pain-intro {
+      font-size: 16px;
+      color: var(--slate);
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .pain-card {
+      background: var(--fog);
+      padding: 36px 32px;
+      border-left: 2px solid var(--rose);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+    .pain-card:hover { background: var(--mist); }
+    .pain-card-num {
+      font-family: var(--serif);
+      font-size: 72px;
+      color: var(--mist);
+      line-height: 1;
+      position: absolute;
+      top: 8px; right: 16px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .pain-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+    .pain-card-text {
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── PILLARS ── */
+    .pillars {
+      background: var(--fog);
+      padding: 100px 0;
+    }
+    .pillars-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+    .pillars-headline {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400;
+      color: var(--deep);
+      line-height: 1.15;
+    }
+    .pillars-aside {
+      font-size: 14px;
+      color: var(--slate);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 360px;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: 4px;
+      padding: 36px 28px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pillar-card:hover {
+      border-color: var(--rose);
+      transform: translateY(-3px);
+    }
+    .pillar-num {
+      position: absolute;
+      top: 16px; right: 20px;
+      font-family: var(--serif);
+      font-size: 52px;
+      color: var(--fog);
+      font-weight: 600;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .pillar-icon {
+      width: 44px; height: 44px;
+      background: var(--deep);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .pillar-icon svg { width: 20px; height: 20px; }
+    .pillar-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+    .pillar-text {
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+    .pillar-link {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose);
+      border-bottom: 1px solid var(--rose);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .pillar-link:hover { opacity: 0.7; }
+
+    /* ── LEAD MAGNETS ── */
+    .magnets {
+      background: var(--deep);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .magnets::before {
+      content: '';
+      position: absolute;
+      bottom: -200px; left: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,80,106,0.1);
+      pointer-events: none;
+    }
+    .magnets-header { margin-bottom: 48px; }
+    .magnets-headline {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400;
+      color: #f8f3ef;
+      margin-bottom: 12px;
+    }
+    .magnets-sub {
+      font-size: 15px;
+      color: rgba(248,243,239,0.5);
+      font-weight: 300;
+      max-width: 440px;
+      line-height: 1.6;
+    }
+    .magnets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .magnet-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .magnet-card:hover {
+      background: rgba(201,80,106,0.1);
+      border-color: rgba(201,80,106,0.3);
+    }
+    .magnet-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(184,149,90,0.12);
+      border: 1px solid rgba(184,149,90,0.25);
+      padding: 5px 12px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+    .magnet-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: #f8f3ef;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .magnet-text {
+      font-size: 13px;
+      color: rgba(248,243,239,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+    .magnet-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .magnet-features li {
+      font-size: 12px;
+      color: rgba(248,243,239,0.55);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 300;
+    }
+    .magnet-features li::before {
+      content: '';
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex-shrink: 0;
+    }
+    .magnet-btn {
+      width: 100%;
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .magnet-btn:hover { background: var(--rose-d); }
+
+    /* ── SOCIAL PROOF ── */
+    .proof {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .proof-headline {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 400;
+      color: var(--deep);
+      line-height: 1.2;
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .proof-card {
+      background: var(--fog);
+      border-radius: 4px;
+      padding: 32px;
+      border-left: 2px solid var(--gold);
+    }
+    .proof-quote {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+      color: var(--deep);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .proof-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .proof-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--deep);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--gold);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .proof-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--deep);
+    }
+    .proof-title {
+      font-size: 12px;
+      color: var(--slate);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: var(--fog);
+      padding: 100px 0;
+      text-align: center;
+    }
+    .final-cta-inner { max-width: 640px; margin: 0 auto; }
+    .final-cta-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .final-cta-headline {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      color: var(--deep);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .final-cta-headline em { font-style: italic; color: var(--rose); }
+    .final-cta-sub {
+      font-size: 15px;
+      color: var(--slate);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .final-cta-form {
+      display: flex;
+      gap: 0;
+      max-width: 460px;
+      margin: 0 auto 12px;
+    }
+    .final-cta-input {
+      flex: 1;
+      padding: 16px 20px;
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-right: none;
+      border-radius: 2px 0 0 2px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .final-cta-input:focus { border-color: var(--rose); }
+    .final-cta-btn {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-radius: 0 2px 2px 0;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .final-cta-btn:hover { background: var(--rose-d); }
+    .final-cta-fine {
+      font-size: 11px;
+      color: var(--slate);
+      opacity: 0.7;
+    }
+    .cta-alt-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .btn-dark {
+      background: var(--deep);
+      color: #f8f3ef;
+      border: none;
+      padding: 15px 28px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .btn-dark:hover { background: #3d2940; }
+    .btn-outline {
+      background: transparent;
+      color: var(--deep);
+      border: 1px solid var(--mist);
+      padding: 15px 28px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: rgba(248,243,239,0.7);
+    }
+    .footer-logo span { color: var(--rose); }
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(248,243,239,0.35);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(248,243,239,0.25);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── MOBILE NAV MENU ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--deep);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: rgba(248,243,239,0.8);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--rose); }
+    .mobile-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      background: none; border: none;
+      font-family: var(--serif);
+      font-size: 28px;
+      color: rgba(248,243,239,0.5);
+      cursor: pointer;
+    }
+
+    /* ── SUCCESS STATE ── */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    .form-success-icon {
+      font-family: var(--serif);
+      font-size: 40px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .form-success-msg {
+      font-size: 14px;
+      color: var(--slate);
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: block; }
+
+      .hero { padding: 100px 24px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-card { display: none; }
+      .hero-stats { gap: 24px; }
+
+      .section-inner { padding: 0 24px; }
+      .pain { padding: 72px 0; }
+      .pain-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      .pillars { padding: 72px 0; }
+      .pillars-header { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .magnets { padding: 72px 0; }
+      .magnets-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .proof { padding: 72px 0; }
+      .proof-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .final-cta { padding: 72px 0; }
+      .final-cta-form { flex-direction: column; }
+      .final-cta-input { border-right: 1px solid var(--mist); border-radius: 2px; }
+      .final-cta-btn { border-radius: 2px; }
+
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Femme Founders <span>Quest</span></div>
+    <ul class="nav-links">
+      <li><a href="#pillars">What We Do</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('hero-email').focus()">Get Free Toolkit</button>
+    <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="mobile-menu" role="dialog" aria-modal="true">
+    <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+    <a href="#pillars" onclick="document.getElementById('mobileMenu').classList.remove('open')">What We Do</a>
+    <a href="#resources" onclick="document.getElementById('mobileMenu').classList.remove('open')">Resources</a>
+    <a href="#community" onclick="document.getElementById('mobileMenu').classList.remove('open')">Community</a>
+    <a href="#final-signup" onclick="document.getElementById('mobileMenu').classList.remove('open')">Get Free Toolkit</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-line"></div>
+          <span class="hero-eyebrow-text">Femme Founders Quest &nbsp;·&nbsp; Resource Hub</span>
+        </div>
+        <h1 class="hero-h1">
+          The funding gap<br>
+          is real.<br>
+          <em>Your edge</em><br>
+          starts here.
+        </h1>
+        <p class="hero-sub">
+          Women-led companies receive less than 3% of VC capital — yet consistently outperform on revenue growth. FFQ gives you the strategy, tools, and community to close the gap on your own terms.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="scrollTo({top: document.getElementById('resources').offsetTop - 80, behavior:'smooth'})">Claim Your Free Founder Toolkit →</button>
+          <button class="btn-ghost" onclick="scrollTo({top: document.getElementById('pillars').offsetTop - 80, behavior:'smooth'})">See What's Inside</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">3%</div>
+            <div class="hero-stat-label">VC $ to women</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">63%</div>
+            <div class="hero-stat-label">Outperform peers</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">2,400+</div>
+            <div class="hero-stat-label">Founders in FFQ</div>
+          </div>
+        </div>
+      </div>
+      <!-- Hero side email capture -->
+      <div class="hero-card">
+        <div class="hero-card-label">Free — No Credit Card</div>
+        <h2 class="hero-card-title">The Investor-Ready Founder Toolkit</h2>
+        <p class="hero-card-body">
+          The 47-point pitch audit, funding roadmap, and pitch email templates used by 2,400+ FFQ founders. Delivered instantly to your inbox.
+        </p>
+        <div id="heroFormWrap">
+          <div class="hero-card-form">
+            <input id="hero-email" class="hero-card-input" type="email" placeholder="Your email address" autocomplete="email" />
+            <button class="hero-card-btn" onclick="handleHeroSubmit()">Claim My Free Toolkit →</button>
+          </div>
+          <p class="hero-card-fine" style="margin-top:12px;">No spam. Unsubscribe any time.</p>
+        </div>
+        <div id="heroSuccess" class="form-success">
+          <div class="form-success-icon">✦</div>
+          <p class="form-success-msg">You're in. Check your inbox — your toolkit is on its way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN SECTION -->
+  <section class="pain" id="pain">
+    <div class="section-inner">
+      <div class="section-label reveal">
+        <div class="section-label-line"></div>
+        <span class="section-label-text">You already know this feeling</span>
+      </div>
+      <h2 class="pain-headline reveal reveal-delay-1">
+        Building in public while<br>
+        <em>invisible</em> to the people<br>
+        writing the checks.
+      </h2>
+      <p class="pain-intro reveal reveal-delay-2">
+        The ambition is there. The work is there. What's missing is a system built for the way you actually have to navigate the world as a female founder.
+      </p>
+      <div class="pain-grid">
+        <div class="pain-card reveal">
+          <div class="pain-card-num">01</div>
+          <div class="pain-card-title">The Funding Wall</div>
+          <div class="pain-card-text">Pitching to rooms that don't see you — and decks that don't get the response they deserve. The networks that matter are closed by default.</div>
+        </div>
+        <div class="pain-card reveal reveal-delay-1">
+          <div class="pain-card-num">02</div>
+          <div class="pain-card-title">The Solo Grind</div>
+          <div class="pain-card-text">Building without a peer group who gets it. The loneliness of leading when there's no blueprint written for someone like you.</div>
+        </div>
+        <div class="pain-card reveal reveal-delay-2">
+          <div class="pain-card-num">03</div>
+          <div class="pain-card-title">The Scaling Cliff</div>
+          <div class="pain-card-text">Going from founder to CEO without the operational playbooks, strategic networks, or capital access to bridge the gap sustainably.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars" id="pillars">
+    <div class="section-inner">
+      <div class="section-label reveal">
+        <div class="section-label-line"></div>
+        <span class="section-label-text">What FFQ Does</span>
+      </div>
+      <div class="pillars-header">
+        <h2 class="pillars-headline reveal">Three ways FFQ<br>moves the needle</h2>
+        <p class="pillars-aside reveal reveal-delay-1">
+          Strategy, capital access, and community — the three things every high-growth female founder needs, finally in one place.
+        </p>
+      </div>
+      <div class="pillars-grid">
+        <!-- Pillar 1 -->
+        <div class="pillar-card reveal">
+          <div class="pillar-num">01</div>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 2.5L12.5 8H18L13.5 11.5L15.5 17.5L10 14L4.5 17.5L6.5 11.5L2 8H7.5L10 2.5Z" fill="none" stroke="#b8955a" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="pillar-title">Pitch & Capital Readiness</div>
+          <p class="pillar-text">From narrative structure to valuation frameworks — equipping founders to walk into any investor room prepared, credible, and unforgettable.</p>
+          <a href="#resources" class="pillar-link">Explore resources →</a>
+        </div>
+        <!-- Pillar 2 -->
+        <div class="pillar-card reveal reveal-delay-1">
+          <div class="pillar-num">02</div>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="3" width="14" height="14" rx="2" stroke="#b8955a" stroke-width="1.3"/>
+              <path d="M7 10h6M10 7v6" stroke="#b8955a" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="pillar-title">Scale & Operations</div>
+          <p class="pillar-text">Proven playbooks for building high-performing teams, sustainable systems, and growth engines — without burning yourself out in the process.</p>
+          <a href="#resources" class="pillar-link">Explore resources →</a>
+        </div>
+        <!-- Pillar 3 -->
+        <div class="pillar-card reveal reveal-delay-2">
+          <div class="pillar-num">03</div>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="7" r="3" stroke="#b8955a" stroke-width="1.3"/>
+              <path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#b8955a" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="pillar-title">Community & Visibility</div>
+          <p class="pillar-text">A curated network of founders, operators, and investors who open doors — and a platform to amplify the work you're already doing.</p>
+          <a href="#community" class="pillar-link">Join the community →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD MAGNETS -->
+  <section class="magnets" id="resources">
+    <div class="section-inner">
+      <div class="section-label reveal" style="--rose: #c9506a;">
+        <div class="section-label-line" style="background: rgba(201,80,106,0.6);"></div>
+        <span class="section-label-text" style="color: rgba(248,243,239,0.45);">Free Resources</span>
+      </div>
+      <div class="magnets-header">
+        <h2 class="magnets-headline reveal">Pick your unfair advantage</h2>
+        <p class="magnets-sub reveal reveal-delay-1">Free resources engineered for founders who are done waiting for permission. Choose the one that fits where you are right now.</p>
+      </div>
+      <div class="magnets-grid">
+        <!-- Magnet 1 -->
+        <div class="magnet-card reveal">
+          <span class="magnet-badge">✦ Free Checklist</span>
+          <div class="magnet-title">The 47-Point Investor-Ready Audit</div>
+          <p class="magnet-text">Every question a sharp VC will ask before writing a check — answered before you walk in the door. Self-score your readiness and close the gaps.</p>
+          <ul class="magnet-features">
+            <li>Due diligence prep framework</li>
+            <li>Pitch narrative scorecard</li>
+            <li>Cap table & financials checklist</li>
+          </ul>
+          <button class="magnet-btn" onclick="openModal('Get the Investor-Ready Audit — Free')">Get the Audit Free →</button>
+        </div>
+        <!-- Magnet 2 -->
+        <div class="magnet-card reveal reveal-delay-1">
+          <span class="magnet-badge">✦ Strategy Guide</span>
+          <div class="magnet-title">Raise on Your Terms: The Funding Roadmap</div>
+          <p class="magnet-text">A non-dilutive-first capital strategy guide covering grants, angels, revenue-based financing, and when — if ever — to take VC money.</p>
+          <ul class="magnet-features">
+            <li>12 non-dilutive funding sources</li>
+            <li>Stage-by-stage capital strategy</li>
+            <li>Negotiation frameworks</li>
+          </ul>
+          <button class="magnet-btn" onclick="openModal('Download the Funding Roadmap — Free')">Download the Roadmap →</button>
+        </div>
+        <!-- Magnet 3 -->
+        <div class="magnet-card reveal reveal-delay-2">
+          <span class="magnet-badge">✦ Email Course</span>
+          <div class="magnet-title">5 Days to a Pitch That Converts</div>
+          <p class="magnet-text">One focused email per day. One strategic pivot that makes your deck undeniable. Used by 900+ founders to land meetings they couldn't get before.</p>
+          <ul class="magnet-features">
+            <li>Day-by-day deck reframing</li>
+            <li>Hook & narrative frameworks</li>
+            <li>Cold outreach templates</li>
+          </ul>
+          <button class="magnet-btn" onclick="openModal('Start the 5-Day Pitch Course — Free')">Start the Course Free →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof" id="community">
+    <div class="section-inner">
+      <div class="section-label reveal">
+        <div class="section-label-line"></div>
+        <span class="section-label-text">Founder Voices</span>
+      </div>
+      <h2 class="proof-headline reveal">Real founders.<br>Real outcomes.</h2>
+      <div class="proof-grid">
+        <div class="proof-card reveal">
+          <p class="proof-quote">"FFQ gave me the framework to reframe our story for institutional investors. We closed our seed round three months after working through the pitch audit."</p>
+          <div class="proof-author">
+            <div class="proof-avatar">MK</div>
+            <div>
+              <div class="proof-name">Maya K.</div>
+              <div class="proof-title">Founder & CEO, HealthTech — Seed Stage</div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card reveal reveal-delay-1">
+          <p class="proof-quote">"I'd been bootstrapping alone for two years. Joining the FFQ community was the first time I felt like I had strategic peers, not just cheerleaders."</p>
+          <div class="proof-author">
+            <div class="proof-avatar">ST</div>
+            <div>
+              <div class="proof-name">Simone T.</div>
+              <div class="proof-title">Co-Founder, EdTech Platform — Series A</div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card reveal">
+          <p class="proof-quote">"The funding roadmap opened my eyes to capital sources I didn't know existed. We raised £400K through grants and revenue-based financing before touching equity."</p>
+          <div class="proof-author">
+            <div class="proof-avatar">AL</div>
+            <div>
+              <div class="proof-name">Amara L.</div>
+              <div class="proof-title">Founder, CleanTech Startup — Pre-Seed</div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card reveal reveal-delay-1">
+          <p class="proof-quote">"The 5-day pitch course completely changed how I talk about our business. Within two weeks I had three warm intros from investors I'd been cold-emailing for months."</p>
+          <div class="proof-author">
+            <div class="proof-avatar">JO</div>
+            <div>
+              <div class="proof-name">Jasmine O.</div>
+              <div class="proof-title">CEO, SaaS — Post-Revenue</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="final-signup">
+    <div class="section-inner">
+      <div class="final-cta-inner">
+        <div class="final-cta-eyebrow reveal">Join 2,400+ female founders</div>
+        <h2 class="final-cta-headline reveal reveal-delay-1">
+          Stop building<br>without your <em>edge.</em>
+        </h2>
+        <p class="final-cta-sub reveal reveal-delay-2">
+          Get the free Investor-Ready Toolkit — plus weekly strategy, resources, and opportunities curated for high-growth women entrepreneurs.
+        </p>
+        <div id="finalFormWrap" class="reveal reveal-delay-2">
+          <form class="final-cta-form" onsubmit="handleFinalSubmit(event)">
+            <input class="final-cta-input" type="email" id="final-email" placeholder="Enter your email address" autocomplete="email" required />
+            <button class="final-cta-btn" type="submit">I'm Ready to Build Differently</button>
+          </form>
+          <p class="final-cta-fine">No spam. Unsubscribe anytime. Your data stays yours.</p>
+          <div class="cta-alt-btns">
+            <button class="btn-dark" onclick="openModal('Show Me What Other Founders Know')">Show Me What Other Founders Know →</button>
+          </div>
+        </div>
+        <div id="finalSuccess" class="form-success">
+          <div class="form-success-icon">✦</div>
+          <p class="form-success-msg" style="font-size:16px;color:var(--deep);">Welcome to the quest. Your toolkit is in your inbox.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Femme Founders <span>Quest</span></div>
+    <ul class="footer-links">
+      <li><a href="#pillars">What We Do</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="mailto:hello@femmefoundersquest.com">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Femme Founders Quest. All rights reserved.</div>
+  </footer>
+
+  <!-- MODAL (email capture overlay) -->
+  <div id="modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(26,17,24,0.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;" onclick="if(event.target===this)closeModal()">
+    <div style="background:var(--white);border-radius:4px;padding:48px 40px;max-width:460px;width:90%;position:relative;">
+      <button onclick="closeModal()" style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:20px;color:var(--slate);cursor:pointer;">✕</button>
+      <div style="font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);margin-bottom:16px;">Free Download</div>
+      <h3 id="modal-title" style="font-family:var(--serif);font-size:26px;color:var(--deep);font-weight:400;line-height:1.2;margin-bottom:16px;"></h3>
+      <p style="font-size:14px;color:var(--slate);font-weight:300;line-height:1.7;margin-bottom:28px;">Enter your email and we'll send it straight to your inbox — free, instantly, no strings.</p>
+      <div id="modalFormWrap">
+        <input id="modal-email" style="width:100%;padding:14px 18px;border:1px solid var(--mist);border-radius:2px;font-family:var(--sans);font-size:14px;color:var(--ink);outline:none;margin-bottom:12px;transition:border-color 0.2s;" type="email" placeholder="Your email address" autocomplete="email" onfocus="this.style.borderColor='var(--rose)'" onblur="this.style.borderColor='var(--mist)'" />
+        <button onclick="handleModalSubmit()" style="width:100%;background:var(--rose);color:#fff;border:none;padding:15px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0.06em;border-radius:2px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--rose-d)'" onmouseout="this.style.background='var(--rose)'">Send Me the Resource →</button>
+        <p style="font-size:11px;color:var(--slate);text-align:center;margin-top:10px;opacity:0.7;">No spam. Unsubscribe any time.</p>
+      </div>
+      <div id="modalSuccess" style="display:none;text-align:center;padding:16px 0;">
+        <div style="font-family:var(--serif);font-size:36px;color:var(--gold);margin-bottom:12px;">✦</div>
+        <p style="font-size:15px;color:var(--deep);font-weight:400;">Check your inbox — it's on its way.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── SCROLL REVEAL ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── NAV SCROLL EFFECT ── */
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(45,31,46,0.97)';
+      } else {
+        nav.style.background = 'rgba(45,31,46,0.92)';
+      }
+    });
+
+    /* ── HERO FORM ── */
+    function handleHeroSubmit() {
+      const email = document.getElementById('hero-email').value.trim();
+      if (!email || !email.includes('@')) {
+        document.getElementById('hero-email').style.borderColor = 'var(--rose)';
+        document.getElementById('hero-email').focus();
+        return;
+      }
+      document.getElementById('heroFormWrap').style.display = 'none';
+      document.getElementById('heroSuccess').style.display = 'block';
+      // TODO: replace with your email service (Mailchimp, ConvertKit, etc.)
+      console.log('Hero signup:', email);
+    }
+
+    /* ── FINAL FORM ── */
+    function handleFinalSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('final-email').value.trim();
+      if (!email) return;
+      document.getElementById('finalFormWrap').style.display = 'none';
+      document.getElementById('finalSuccess').style.display = 'block';
+      console.log('Final signup:', email);
+    }
+
+    /* ── MODAL ── */
+    function openModal(title) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modalFormWrap').style.display = 'block';
+      document.getElementById('modalSuccess').style.display = 'none';
+      document.getElementById('modal-email').value = '';
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('modal-email').focus(), 100);
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    function handleModalSubmit() {
+      const email = document.getElementById('modal-email').value.trim();
+      if (!email || !email.includes('@')) {
+        document.getElementById('modal-email').style.borderColor = 'var(--rose)';
+        return;
+      }
+      document.getElementById('modalFormWrap').style.display = 'none';
+      document.getElementById('modalSuccess').style.display = 'block';
+      console.log('Modal signup:', email);
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
